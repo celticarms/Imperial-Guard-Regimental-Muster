@@ -1,0 +1,53 @@
+[
+  {
+    "table": "WDEF",
+    "add": {
+      "local.imperialguard:lasgun": {
+        "cls": "rifle", "prop": "local.imperialguard:lasgunModel", "sfx": "igLas", "tracer": 16724009,
+        "eff": 24, "range": 36, "dmg": 30, "matDmg": 5, "ap": 1, "acc": 0.68,
+        "modes": ["single", "burst", "auto"], "mode": "burst", "rof": 0.105, "cdSingle": 0.34, "gap": 0.71, "burstN": 3, "autoN": [4, 7],
+        "recoil": 0.06, "recover": 1.95, "supp": 0.064, "suppR": 2.45, "pen": 1, "prec": 0.04,
+        "mag": 45, "mags": 5, "reload": 2.15
+      },
+      "local.imperialguard:longlas": {
+        "cls": "marksman", "prop": "local.imperialguard:longlasModel", "sfx": "igLong", "tracer": 16733773,
+        "eff": 39, "range": 56, "dmg": 78, "matDmg": 9, "ap": 3, "acc": 0.81,
+        "modes": ["single"], "mode": "single", "rof": 0.3, "cdSingle": 1.32, "gap": 1.32, "burstN": 1, "autoN": [1, 1],
+        "recoil": 0.24, "recover": 1.26, "supp": 0.11, "suppR": 2.7, "pen": 2, "prec": 0.13,
+        "mag": 12, "mags": 6, "reload": 3
+      },
+      "local.imperialguard:stubber": {
+        "cls": "mg", "prop": "local.imperialguard:stubberModel", "sfx": "lmg", "tracer": 16761412,
+        "eff": 25, "range": 39, "dmg": 34, "matDmg": 10, "ap": 2, "acc": 0.48,
+        "modes": ["burst", "auto"], "mode": "auto", "rof": 0.094, "cdSingle": 0.38, "gap": 0.97, "burstN": 5, "autoN": [7, 11],
+        "recoil": 0.095, "recover": 1.45, "supp": 0.15, "suppR": 3.9, "pen": 1,
+        "mag": 80, "mags": 3, "reload": 4.8
+      }
+    }
+  },
+  {
+    "table": "GUNS",
+    "add": {
+      "local.imperialguard:lasgun": { "cost": 10, "roles": ["leader", "rifleman", "medic", "engineer", "recon", "gunner"] },
+      "local.imperialguard:longlas": { "cost": 19, "roles": ["recon", "rifleman"] },
+      "local.imperialguard:stubber": { "cost": 22, "roles": ["gunner"] }
+    }
+  },
+  {
+    "table": "WINFO",
+    "add": {
+      "local.imperialguard:lasgun": {
+        "cls": "Lasgun", "model": "Muster Lasgun", "maker": "Departmento Munitorum", "cal": "Charge pack", "act": "Variable pulse", "kg": 3.6, "side": "squad",
+        "d": ["Standard issue for the firing line. Each pack delivers 45 shots.", "Use short bursts across open ground. Heavy armour blunts the beam."]
+      },
+      "local.imperialguard:longlas": {
+        "cls": "Marksman rifle", "model": "Long-las", "maker": "Departmento Munitorum", "cal": "Hot-shot cell", "act": "Single pulse", "kg": 4.8, "side": "squad",
+        "d": ["A scoped las rifle with a long focusing tube.", "Pick out priority targets at range. Allow time between shots."]
+      },
+      "local.imperialguard:stubber": {
+        "cls": "Support gun", "model": "Heavy Stubber", "maker": "Departmento Munitorum", "cal": "Solid slug", "act": "Belt fed", "kg": 12, "side": "squad",
+        "d": ["An 80-round belt keeps a lane under sustained fire.", "Cover the gunner during the long reload."]
+      }
+    }
+  }
+]

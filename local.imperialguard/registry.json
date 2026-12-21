@@ -1,0 +1,686 @@
+[
+  {
+    "id": "local.imperialguard:lasgunModel",
+    "name": "Muster Lasgun",
+    "bbox": [
+      0.95,
+      0.266,
+      0.095
+    ],
+    "description": "Imperial Guard infantry weapon",
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:longlasModel",
+    "name": "Long-las",
+    "bbox": [
+      1.174,
+      0.307,
+      0.095
+    ],
+    "description": "Imperial Guard infantry weapon",
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:stubberModel",
+    "name": "Heavy Stubber",
+    "bbox": [
+      1.1059999999999999,
+      0.266,
+      0.175
+    ],
+    "description": "Imperial Guard infantry weapon",
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_rifle",
+    "name": "M36 Lasgun",
+    "description": "Lasgun",
+    "bbox": [
+      0.961066,
+      0.301209,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_armyRifle",
+    "name": "Kantrael Lasgun",
+    "description": "Lasgun",
+    "bbox": [
+      1.051066,
+      0.357459,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_militiaRifle",
+    "name": "PDF Autogun",
+    "description": "Autogun",
+    "bbox": [
+      1.091066,
+      0.225932,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_carbine",
+    "name": "Lascarbine",
+    "description": "Las carbine",
+    "bbox": [
+      0.791066,
+      0.301209,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_bullpup",
+    "name": "Accatran Lasgun",
+    "description": "Bullpup lasgun",
+    "bbox": [
+      0.850921,
+      0.301209,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_battleRifle",
+    "name": "Munitorum Bolter",
+    "description": "Boltgun",
+    "bbox": [
+      0.891066,
+      0.320651,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_pulseRifle",
+    "name": "Hot-shot Lasgun",
+    "description": "Hot-shot lasgun",
+    "bbox": [
+      1.001066,
+      0.301209,
+      0.134
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_smg",
+    "name": "Compact Lasgun",
+    "description": "Las carbine",
+    "bbox": [
+      0.661288,
+      0.296259,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_lawSmg",
+    "name": "Enforcer Autocarbine",
+    "description": "Autocarbine",
+    "bbox": [
+      0.691288,
+      0.297721,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_machinePistol",
+    "name": "Autopistol",
+    "description": "Machine pistol",
+    "bbox": [
+      0.378,
+      0.235759,
+      0.093
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_pdw",
+    "name": "Hot-shot Laspistol",
+    "description": "Las pistol",
+    "bbox": [
+      0.468,
+      0.235759,
+      0.093
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_revolver",
+    "name": "Bolt Pistol",
+    "description": "Bolt pistol",
+    "bbox": [
+      0.438,
+      0.235759,
+      0.11526
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_sidearm",
+    "name": "Laspistol",
+    "description": "Las pistol",
+    "bbox": [
+      0.348,
+      0.235759,
+      0.093
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_marksman",
+    "name": "Ratling Sniper Rifle",
+    "description": "Sniper rifle",
+    "bbox": [
+      1.231066,
+      0.358921,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_dmr",
+    "name": "Lucius Long-las",
+    "description": "Marksman lasgun",
+    "bbox": [
+      1.151066,
+      0.357459,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_antiMateriel",
+    "name": "Guard Heavy Sniper Rifle",
+    "description": "Anti-materiel rifle",
+    "bbox": [
+      1.451066,
+      0.358921,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_mg",
+    "name": "Hot-shot Volley Gun",
+    "description": "Support lasgun",
+    "bbox": [
+      1.111066,
+      0.345609,
+      0.231
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_lmg",
+    "name": "Squad Stubber",
+    "description": "Light stubber",
+    "bbox": [
+      1.031066,
+      0.345609,
+      0.231
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_hmg",
+    "name": "Heavy Bolter",
+    "description": "Heavy boltgun",
+    "bbox": [
+      1.301066,
+      0.364259,
+      0.231
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_shotgun",
+    "name": "Guard Combat Shotgun",
+    "description": "Combat shotgun",
+    "bbox": [
+      0.941066,
+      0.225932,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_autoShotgun",
+    "name": "Boarding Shotgun",
+    "description": "Assault shotgun",
+    "bbox": [
+      0.821288,
+      0.331209,
+      0.199
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_doubleBarrel",
+    "name": "Trench Scattergun",
+    "description": "Scattergun",
+    "bbox": [
+      0.731788,
+      0.225932,
+      0.119
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_flakGun",
+    "name": "Ripper Shotgun",
+    "description": "Flak shotgun",
+    "bbox": [
+      1.051066,
+      0.422209,
+      0.199
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_launcher",
+    "name": "Cadian Grenade Launcher",
+    "description": "Grenade launcher",
+    "bbox": [
+      0.821066,
+      0.422209,
+      0.199
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_rpg",
+    "name": "Krak Missile Launcher",
+    "description": "Missile launcher",
+    "bbox": [
+      1.2645,
+      0.409479,
+      0.18343
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_aaRocket",
+    "name": "Flakk Missile Launcher",
+    "description": "Air defence",
+    "bbox": [
+      1.4145,
+      0.417759,
+      0.25
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_atMissile",
+    "name": "Hunter-Killer Launcher",
+    "description": "Anti-tank launcher",
+    "bbox": [
+      1.5345,
+      0.432759,
+      0.21658
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_recoilless",
+    "name": "Guard Recoilless Rifle",
+    "description": "Anti-armour rifle",
+    "bbox": [
+      1.518,
+      0.403479,
+      0.308
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_thermobaric",
+    "name": "Inferno Missile Launcher",
+    "description": "Incendiary launcher",
+    "bbox": [
+      1.3245,
+      0.424479,
+      0.21658
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_revolverGl",
+    "name": "Tempestus Grenade Launcher",
+    "description": "Grenade launcher",
+    "bbox": [
+      0.941066,
+      0.422209,
+      0.199
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_mortar",
+    "name": "Guard Light Mortar",
+    "description": "Mortar",
+    "bbox": [
+      1.1155,
+      0.493759,
+      0.348
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_flamer",
+    "name": "Promethium Flamer",
+    "description": "Flamer",
+    "bbox": [
+      0.988566,
+      0.280759,
+      0.2195
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_arcThrower",
+    "name": "Munitorum Arc Rifle",
+    "description": "Arc rifle",
+    "bbox": [
+      1.071066,
+      0.332221,
+      0.212
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_railgun",
+    "name": "Guard Lascannon",
+    "description": "Lascannon",
+    "bbox": [
+      1.571066,
+      0.387459,
+      0.278
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  },
+  {
+    "id": "local.imperialguard:issue_plasmaCaster",
+    "name": "Plasma Gun",
+    "description": "Plasma gun",
+    "bbox": [
+      1.069566,
+      0.332221,
+      0.196
+    ],
+    "worlds": [
+      "units-friendly"
+    ],
+    "source": "module",
+    "placeholder": false,
+    "tags": [
+      "hand-weapon"
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "clips": {
+    "wpn_igLas": {
+      "files": [
+        "igLas.wav"
+      ],
+      "gain": 0.74
+    },
+    "wpn_igLong": {
+      "files": [
+        "igLong.wav"
+      ],
+      "gain": 0.84
+    },
+    "wpn_igHot": {
+      "files": [
+        "igHot.wav"
+      ],
+      "gain": 0.65
+    },
+    "wpn_igBolt": {
+      "files": [
+        "igBolt.wav"
+      ],
+      "gain": 0.88
+    },
+    "wpn_igCannon": {
+      "files": [
+        "igCannon.wav"
+      ],
+      "gain": 0.94
+    }
+  }
+}

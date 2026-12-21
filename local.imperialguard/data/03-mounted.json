@@ -1,0 +1,71 @@
+{
+  "table": "WINFO",
+  "patch": {
+    "vMg": {
+      "cls": "Mounted weapon",
+      "model": "Heavy stubber",
+      "maker": "Departmento Munitorum",
+      "cal": "Solid slug",
+      "act": "Belt feed",
+      "d": [
+        "Sustained fire against exposed infantry.",
+        "The selected chassis and refit determine the fitted battery."
+      ]
+    },
+    "vAutocannon": {
+      "cls": "Mounted weapon",
+      "model": "Guard autocannon",
+      "maker": "Departmento Munitorum",
+      "cal": "Armour-piercing shell",
+      "act": "Automatic",
+      "d": [
+        "A flexible gun for air defence and light armour.",
+        "The selected chassis and refit determine the fitted battery."
+      ]
+    },
+    "vCannon": {
+      "cls": "Mounted weapon",
+      "model": "Battle cannon",
+      "maker": "Departmento Munitorum",
+      "cal": "Battle shell",
+      "act": "Single shot",
+      "d": [
+        "A tank gun with a wide blast around the point of impact.",
+        "The selected chassis and refit determine the fitted battery."
+      ]
+    },
+    "vRotary": {
+      "cls": "Mounted weapon",
+      "model": "Punisher gatling cannon",
+      "maker": "Departmento Munitorum",
+      "cal": "Solid slug",
+      "act": "Rotary",
+      "d": [
+        "Long bursts suppress infantry in an open lane.",
+        "The selected chassis and refit determine the fitted battery."
+      ]
+    },
+    "vRockets": {
+      "cls": "Mounted weapon",
+      "model": "Missile rack",
+      "maker": "Departmento Munitorum",
+      "cal": "Krak rockets",
+      "act": "Salvo",
+      "d": [
+        "Saturate an approach from outside small-arms range.",
+        "The selected chassis and refit determine the fitted battery."
+      ]
+    },
+    "dGun": {
+      "cls": "Mounted weapon",
+      "model": "Drone multi-laser",
+      "maker": "Departmento Munitorum",
+      "cal": "Light power cell",
+      "act": "Pulse train",
+      "d": [
+        "A compact weapon for remote fire support.",
+        "The selected chassis and refit determine the fitted battery."
+      ]
+    }
+  }
+}

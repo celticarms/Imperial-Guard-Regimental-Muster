@@ -1,0 +1,9 @@
+{
+  "id": "local.imperialguard",
+  "name": "Imperial Guard | Regimental Muster",
+  "version": "0.6.1",
+  "description": "Choose one of 30 regiments with 180 Blender crew portraits. Replaces standard infantry armour, plates, weapons and player vehicles. Allow Run code for regimental portraits and colours, individual armour, the fleet and starting loadout. Without code, troops wear Cadian flak and use Guard weapon data.",
+  "script": "main.js",
+  "requires": { "caps": ["table:OUTFITS", "table:WDEF", "table:GUNS", "table:WINFO", "table:VEHICLES", "table:WEAPONS", "table:CRAFT", "api:registerRecipe", "api:registerCampaignField"] },
+  "conflicts": ["local.ironwake"]
+}

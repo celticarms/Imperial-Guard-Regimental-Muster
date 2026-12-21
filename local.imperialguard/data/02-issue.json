@@ -1,0 +1,803 @@
+[
+  {
+    "table": "WDEF",
+    "patch": {
+      "rifle": {
+        "prop": "local.imperialguard:issue_rifle",
+        "tracer": 16727336,
+        "sfx": "igLas",
+        "eff": 23,
+        "range": 35,
+        "dmg": 32,
+        "acc": 0.67,
+        "recoil": 0.062,
+        "matDmg": 6
+      },
+      "armyRifle": {
+        "prop": "local.imperialguard:issue_armyRifle",
+        "tracer": 16727336,
+        "sfx": "igLas",
+        "eff": 24,
+        "range": 35,
+        "dmg": 32,
+        "acc": 0.61,
+        "recoil": 0.07
+      },
+      "militiaRifle": {
+        "prop": "local.imperialguard:issue_militiaRifle",
+        "tracer": 16764037,
+        "eff": 23,
+        "range": 34,
+        "dmg": 35,
+        "acc": 0.54,
+        "sfx": "battleRifle"
+      },
+      "carbine": {
+        "prop": "local.imperialguard:issue_carbine",
+        "tracer": 16727336,
+        "sfx": "igLas",
+        "eff": 18,
+        "range": 30,
+        "dmg": 29,
+        "acc": 0.66,
+        "recoil": 0.05
+      },
+      "bullpup": {
+        "prop": "local.imperialguard:issue_bullpup",
+        "tracer": 16727336,
+        "sfx": "igLas",
+        "eff": 21,
+        "range": 32,
+        "dmg": 29,
+        "acc": 0.65,
+        "recoil": 0.055
+      },
+      "battleRifle": {
+        "prop": "local.imperialguard:issue_battleRifle",
+        "tracer": 16757834,
+        "sfx": "igBolt",
+        "eff": 25,
+        "range": 38,
+        "dmg": 50,
+        "ap": 3,
+        "matDmg": 16,
+        "pen": 2,
+        "recoil": 0.19,
+        "supp": 0.14
+      },
+      "pulseRifle": {
+        "prop": "local.imperialguard:issue_pulseRifle",
+        "tracer": 16721947,
+        "sfx": "igHot",
+        "eff": 26,
+        "range": 38,
+        "dmg": 34,
+        "ap": 4,
+        "matDmg": 11,
+        "pen": 2,
+        "acc": 0.72,
+        "rof": 0.081
+      },
+      "smg": {
+        "prop": "local.imperialguard:issue_smg",
+        "tracer": 16727336,
+        "sfx": "igLas",
+        "eff": 14,
+        "range": 24,
+        "dmg": 25,
+        "acc": 0.61,
+        "recoil": 0.047
+      },
+      "lawSmg": {
+        "prop": "local.imperialguard:issue_lawSmg",
+        "tracer": 16764037,
+        "eff": 13,
+        "range": 23,
+        "dmg": 24,
+        "acc": 0.56,
+        "sfx": "smg"
+      },
+      "machinePistol": {
+        "prop": "local.imperialguard:issue_machinePistol",
+        "tracer": 16764037,
+        "eff": 9,
+        "range": 17,
+        "dmg": 23,
+        "acc": 0.49,
+        "recoil": 0.104
+      },
+      "pdw": {
+        "prop": "local.imperialguard:issue_pdw",
+        "tracer": 16721947,
+        "sfx": "igHot",
+        "eff": 16,
+        "range": 26,
+        "dmg": 28,
+        "ap": 2,
+        "acc": 0.63
+      },
+      "revolver": {
+        "prop": "local.imperialguard:issue_revolver",
+        "tracer": 16757834,
+        "sfx": "igBolt",
+        "eff": 14,
+        "range": 22,
+        "dmg": 52,
+        "ap": 2,
+        "matDmg": 15,
+        "pen": 1,
+        "recoil": 0.26
+      },
+      "sidearm": {
+        "prop": "local.imperialguard:issue_sidearm",
+        "tracer": 16727336,
+        "sfx": "igLas",
+        "eff": 11,
+        "range": 19,
+        "dmg": 25,
+        "acc": 0.57,
+        "recoil": 0.101
+      },
+      "marksman": {
+        "prop": "local.imperialguard:issue_marksman",
+        "tracer": 16764037,
+        "eff": 37,
+        "range": 50,
+        "dmg": 88,
+        "ap": 3,
+        "acc": 0.81,
+        "prec": 0.14
+      },
+      "dmr": {
+        "prop": "local.imperialguard:issue_dmr",
+        "tracer": 16733478,
+        "sfx": "igLong",
+        "eff": 32,
+        "range": 45,
+        "dmg": 65,
+        "ap": 3,
+        "prec": 0.11,
+        "recoil": 0.156
+      },
+      "antiMateriel": {
+        "prop": "local.imperialguard:issue_antiMateriel",
+        "tracer": 16764037,
+        "eff": 42,
+        "range": 57,
+        "dmg": 142,
+        "ap": 8,
+        "matDmg": 38,
+        "pen": 4,
+        "prec": 0.16
+      },
+      "mg": {
+        "prop": "local.imperialguard:issue_mg",
+        "tracer": 16721947,
+        "sfx": "igHot",
+        "eff": 26,
+        "range": 40,
+        "dmg": 29,
+        "ap": 3,
+        "acc": 0.53,
+        "recoil": 0.064,
+        "supp": 0.14,
+        "pen": 2
+      },
+      "lmg": {
+        "prop": "local.imperialguard:issue_lmg",
+        "tracer": 16764037,
+        "eff": 24,
+        "range": 36,
+        "dmg": 28,
+        "ap": 1,
+        "acc": 0.51,
+        "supp": 0.13
+      },
+      "hmg": {
+        "prop": "local.imperialguard:issue_hmg",
+        "tracer": 16757834,
+        "sfx": "igBolt",
+        "eff": 31,
+        "range": 45,
+        "dmg": 47,
+        "ap": 4,
+        "matDmg": 18,
+        "pen": 2,
+        "supp": 0.2,
+        "rof": 0.128,
+        "acc": 0.49
+      },
+      "shotgun": {
+        "prop": "local.imperialguard:issue_shotgun",
+        "tracer": 16764037,
+        "eff": 9,
+        "range": 17,
+        "dmg": 16,
+        "pellets": 8,
+        "matDmg": 17
+      },
+      "autoShotgun": {
+        "prop": "local.imperialguard:issue_autoShotgun",
+        "tracer": 16764037,
+        "eff": 10,
+        "range": 17,
+        "dmg": 15,
+        "pellets": 8,
+        "matDmg": 18
+      },
+      "doubleBarrel": {
+        "prop": "local.imperialguard:issue_doubleBarrel",
+        "tracer": 16764037,
+        "eff": 8,
+        "range": 14,
+        "dmg": 19,
+        "pellets": 9,
+        "matDmg": 20
+      },
+      "flakGun": {
+        "prop": "local.imperialguard:issue_flakGun",
+        "tracer": 16764037,
+        "eff": 16,
+        "range": 31,
+        "dmg": 13,
+        "pellets": 6,
+        "ap": 2,
+        "matDmg": 19
+      },
+      "launcher": {
+        "prop": "local.imperialguard:issue_launcher",
+        "eff": 31,
+        "range": 40,
+        "blast": 0.9,
+        "blastR": 4.2
+      },
+      "rpg": {
+        "prop": "local.imperialguard:issue_rpg",
+        "eff": 32,
+        "range": 42,
+        "dmg": 64,
+        "ap": 18,
+        "matDmg": 136
+      },
+      "aaRocket": {
+        "prop": "local.imperialguard:issue_aaRocket",
+        "eff": 46,
+        "range": 65,
+        "dmg": 45,
+        "ap": 11
+      },
+      "atMissile": {
+        "prop": "local.imperialguard:issue_atMissile",
+        "eff": 40,
+        "range": 53,
+        "dmg": 75,
+        "ap": 28,
+        "matDmg": 180
+      },
+      "recoilless": {
+        "prop": "local.imperialguard:issue_recoilless",
+        "eff": 34,
+        "range": 44,
+        "dmg": 62,
+        "ap": 16,
+        "matDmg": 122
+      },
+      "thermobaric": {
+        "prop": "local.imperialguard:issue_thermobaric",
+        "eff": 29,
+        "range": 39,
+        "burn": 6,
+        "blastR": 8
+      },
+      "revolverGl": {
+        "prop": "local.imperialguard:issue_revolverGl",
+        "eff": 28,
+        "range": 36,
+        "blast": 0.65,
+        "blastR": 3.2
+      },
+      "mortar": {
+        "prop": "local.imperialguard:issue_mortar",
+        "eff": 52,
+        "range": 64,
+        "blastR": 4.8
+      },
+      "flamer": {
+        "prop": "local.imperialguard:issue_flamer",
+        "eff": 11,
+        "range": 13,
+        "dmg": 10,
+        "burn": 4,
+        "burnDps": 10
+      },
+      "arcThrower": {
+        "prop": "local.imperialguard:issue_arcThrower",
+        "eff": 14,
+        "range": 18,
+        "dmg": 40,
+        "ap": 4,
+        "stun": 1.7
+      },
+      "railgun": {
+        "prop": "local.imperialguard:issue_railgun",
+        "eff": 44,
+        "range": 60,
+        "dmg": 145,
+        "ap": 16,
+        "matDmg": 108,
+        "charge": 0.84,
+        "sfx": "igCannon"
+      },
+      "plasmaCaster": {
+        "prop": "local.imperialguard:issue_plasmaCaster",
+        "eff": 24,
+        "range": 33,
+        "dmg": 48,
+        "ap": 5,
+        "speed": 33,
+        "heat": 0.19,
+        "splashDmg": 24
+      }
+    }
+  },
+  {
+    "table": "WINFO",
+    "patch": {
+      "rifle": {
+        "model": "M36 Lasgun",
+        "cls": "Lasgun",
+        "cal": "Charge pack",
+        "act": "Pulse selector",
+        "kg": 3.5,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "Line infantry carry the M36 on long deployments. A low sight bridge keeps the barrel clear of mud.",
+          "Use bursts across open ground or switch to single shots to conserve the pack."
+        ]
+      },
+      "armyRifle": {
+        "model": "Kantrael Lasgun",
+        "cls": "Lasgun",
+        "cal": "Charge pack",
+        "act": "Sustained pulse",
+        "kg": 3.9,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A reinforced casing and a long emitter distinguish the Guard field pattern.",
+          "Burst fire keeps the beam on target. Automatic fire covers a squad crossing open ground."
+        ]
+      },
+      "militiaRifle": {
+        "model": "PDF Autogun",
+        "cls": "Autogun",
+        "cal": "Solid slug",
+        "act": "Self-loading",
+        "kg": 4.1,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "Planetary defence stores supply this rugged long gun to reserve formations.",
+          "Deliberate shots work best against lightly protected infantry."
+        ]
+      },
+      "carbine": {
+        "model": "Lascarbine",
+        "cls": "Las carbine",
+        "cal": "Short pack",
+        "act": "Pulse selector",
+        "kg": 2.9,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A shortened lasgun for patrols, vehicle crews and boarding parties.",
+          "The compact emitter trades long-range power for quick follow-up shots."
+        ]
+      },
+      "bullpup": {
+        "model": "Accatran Lasgun",
+        "cls": "Bullpup lasgun",
+        "cal": "Rear pack",
+        "act": "Rapid pulse",
+        "kg": 3.2,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "The power pack sits behind the trigger so a full focusing tube fits into a short case.",
+          "Its rapid automatic setting suits close assaults and fighting from cover."
+        ]
+      },
+      "battleRifle": {
+        "model": "Munitorum Bolter",
+        "cls": "Boltgun",
+        "cal": "Explosive bolt",
+        "act": "Burst selector",
+        "kg": 6.1,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A human-sized boltgun with a reinforced stock and a box of mass-reactive rounds.",
+          "Use individual shots on armoured targets. A burst produces a sharp muzzle climb."
+        ]
+      },
+      "pulseRifle": {
+        "model": "Hot-shot Lasgun",
+        "cls": "Hot-shot lasgun",
+        "cal": "High-output cell",
+        "act": "Overcharged pulse",
+        "kg": 5.1,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A high-output power unit feeds a shrouded emitter for storm troop assaults.",
+          "Rapid pulses cut through infantry armour. Watch the remaining charge during sustained fire."
+        ]
+      },
+      "smg": {
+        "model": "Compact Lasgun",
+        "cls": "Las carbine",
+        "cal": "Compact pack",
+        "act": "Rapid pulse",
+        "kg": 2.5,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A folding stock and recessed optics keep the weapon clear of a medic’s kit.",
+          "Short bursts are effective in passageways and near the landing ramp."
+        ]
+      },
+      "lawSmg": {
+        "model": "Enforcer Autocarbine",
+        "cls": "Autocarbine",
+        "cal": "Solid slug",
+        "act": "Burst fire",
+        "kg": 3.1,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A patrol weapon requisitioned from local enforcer stores.",
+          "The fixed burst clears doorways quickly but struggles against plate."
+        ]
+      },
+      "machinePistol": {
+        "model": "Autopistol",
+        "cls": "Machine pistol",
+        "cal": "Pistol slug",
+        "act": "Automatic",
+        "kg": 1.55,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A compact automatic pistol with an extended magazine and a ribbed barrel jacket.",
+          "Close the distance before committing to a long burst."
+        ]
+      },
+      "pdw": {
+        "model": "Hot-shot Laspistol",
+        "cls": "Las pistol",
+        "cal": "Hot-shot pack",
+        "act": "Pulse selector",
+        "kg": 1.9,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A braced hot-shot pistol carried by officers and specialist crews.",
+          "The focused beam punches through light armour at room-to-room ranges."
+        ]
+      },
+      "revolver": {
+        "model": "Bolt Pistol",
+        "cls": "Bolt pistol",
+        "cal": "Explosive bolt",
+        "act": "Single shot",
+        "kg": 2.7,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A short bolt weapon with a six-round magazine and a broad muzzle brake.",
+          "Aim each shot. The small magazine makes a missed shot costly."
+        ]
+      },
+      "sidearm": {
+        "model": "Laspistol",
+        "cls": "Las pistol",
+        "cal": "Pistol pack",
+        "act": "Single pulse",
+        "kg": 1.2,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "Every Guardsman carries this compact emergency weapon.",
+          "Drawn automatically when the primary weapon runs dry. Resupply to return to the primary."
+        ]
+      },
+      "marksman": {
+        "model": "Ratling Sniper Rifle",
+        "cls": "Sniper rifle",
+        "cal": "Precision slug",
+        "act": "Single shot",
+        "kg": 5.2,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "This long-barrelled rifle uses a low stock and a hooded magnifying sight.",
+          "Fire from a settled position to pick off a gunner or sentry."
+        ]
+      },
+      "dmr": {
+        "model": "Lucius Long-las",
+        "cls": "Marksman lasgun",
+        "cal": "High-output cell",
+        "act": "Single pulse",
+        "kg": 4.6,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A long focusing sleeve and magnifier turn a Lucius rifle into a section marksman’s weapon.",
+          "Faster follow-up pulses suit several targets in succession."
+        ]
+      },
+      "antiMateriel": {
+        "model": "Guard Heavy Sniper Rifle",
+        "cls": "Anti-materiel rifle",
+        "cal": "Armour-piercing slug",
+        "act": "Single shot",
+        "kg": 12.9,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A long receiver, braced fore-end and ported brake tame a heavy penetrator.",
+          "Use the five-shot magazine against hard cover, light vehicles and well-protected infantry."
+        ]
+      },
+      "mg": {
+        "model": "Hot-shot Volley Gun",
+        "cls": "Support lasgun",
+        "cal": "Belt power unit",
+        "act": "Sustained pulse",
+        "kg": 9.8,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A linked power unit feeds the twin focusing tubes of this section support weapon.",
+          "Pin a firing lane while the rifle section advances."
+        ]
+      },
+      "lmg": {
+        "model": "Squad Stubber",
+        "cls": "Light stubber",
+        "cal": "Solid slug",
+        "act": "Belt feed",
+        "kg": 8.2,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A portable stubber with a compact ammunition box and a perforated cooling shroud.",
+          "Mobile gunners can cover a flank without committing the heavy bolter."
+        ]
+      },
+      "hmg": {
+        "model": "Heavy Bolter",
+        "cls": "Heavy boltgun",
+        "cal": "Heavy explosive bolt",
+        "act": "Belt feed",
+        "kg": 18.6,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A braced heavy boltgun feeds from a side box of mass-reactive ammunition.",
+          "Cover long approaches. Move under escort while changing the heavy belt."
+        ]
+      },
+      "shotgun": {
+        "model": "Guard Combat Shotgun",
+        "cls": "Combat shotgun",
+        "cal": "Buckshot",
+        "act": "Pump action",
+        "kg": 4,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A tubular magazine leaves room for a broad, glove-friendly slide.",
+          "Keep it close. The spread loses effect rapidly down a long street."
+        ]
+      },
+      "autoShotgun": {
+        "model": "Boarding Shotgun",
+        "cls": "Assault shotgun",
+        "cal": "Buckshot",
+        "act": "Automatic",
+        "kg": 5.3,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A drum-fed boarding weapon for engineers on a breach.",
+          "Automatic fire can empty the drum before the next defender appears."
+        ]
+      },
+      "doubleBarrel": {
+        "model": "Trench Scattergun",
+        "cls": "Scattergun",
+        "cal": "Heavy shot",
+        "act": "Break action",
+        "kg": 3.4,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "Twin barrels put two heavy charges into the same narrow approach.",
+          "Fire both quickly at a close target, then reload behind cover."
+        ]
+      },
+      "flakGun": {
+        "model": "Ripper Shotgun",
+        "cls": "Flak shotgun",
+        "cal": "Flechettes",
+        "act": "Single salvo",
+        "kg": 8.7,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A braced flechette gun throws a broad cone of penetrators.",
+          "Useful against low-flying targets and packed infantry at short range."
+        ]
+      },
+      "launcher": {
+        "model": "Cadian Grenade Launcher",
+        "cls": "Grenade launcher",
+        "cal": "Frag grenade",
+        "act": "Lobbed shot",
+        "kg": 5.7,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A compact drum launcher arcs fragmentation grenades over cover.",
+          "Keep allies away from the impact point. The launcher needs room to arm."
+        ]
+      },
+      "rpg": {
+        "model": "Krak Missile Launcher",
+        "cls": "Missile launcher",
+        "cal": "Krak rocket",
+        "act": "Unguided",
+        "kg": 10.4,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A shoulder tube fires a single anti-armour missile along the sight line.",
+          "Aim at a vehicle or hardpoint. Lead a moving target."
+        ]
+      },
+      "aaRocket": {
+        "model": "Flakk Missile Launcher",
+        "cls": "Air defence",
+        "cal": "Flakk missile",
+        "act": "Air lock",
+        "kg": 12.1,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "An elevated seeker and a cooling unit help the crew track hostile flyers.",
+          "Hold position through lock-on. The seeker accepts airborne targets only."
+        ]
+      },
+      "atMissile": {
+        "model": "Hunter-Killer Launcher",
+        "cls": "Anti-tank launcher",
+        "cal": "Guided krak missile",
+        "act": "Target lock",
+        "kg": 15.8,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A portable targeting box guides a single tank-killing missile.",
+          "Keep sight of the target until lock-on. Leave enough distance for the missile to arm."
+        ]
+      },
+      "recoilless": {
+        "model": "Guard Recoilless Rifle",
+        "cls": "Anti-armour rifle",
+        "cal": "Shaped charge",
+        "act": "Vented breech",
+        "kg": 14.7,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A vented breech gives a fast, flat shot against light armour.",
+          "Keep the backblast path clear of squadmates."
+        ]
+      },
+      "thermobaric": {
+        "model": "Inferno Missile Launcher",
+        "cls": "Incendiary launcher",
+        "cal": "Fuel-air missile",
+        "act": "Unguided",
+        "kg": 12.6,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A banded launch tube carries a wide-area incendiary warhead.",
+          "Use against a distant concentration. The blast and lingering fire endanger nearby troops."
+        ]
+      },
+      "revolverGl": {
+        "model": "Tempestus Grenade Launcher",
+        "cls": "Grenade launcher",
+        "cal": "Frag grenade",
+        "act": "Rotating cylinder",
+        "kg": 7.1,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "Six quick follow-up grenades let a storm troop section sweep a position.",
+          "Walk the blasts along a line of cover before reloading the cylinder."
+        ]
+      },
+      "mortar": {
+        "model": "Guard Light Mortar",
+        "cls": "Mortar",
+        "cal": "High explosive",
+        "act": "Indirect fire",
+        "kg": 13.2,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A compact tube and folding support legs give a patrol indirect fire.",
+          "Allow for scatter and flight time. Keep a clear margin around the squad."
+        ]
+      },
+      "flamer": {
+        "model": "Promethium Flamer",
+        "cls": "Flamer",
+        "cal": "Promethium",
+        "act": "Continuous jet",
+        "kg": 8.1,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "An armoured fuel feed supplies a pilot flame beneath the projector.",
+          "Sweep entrenched troops at close range. Fire can persist after the burst."
+        ]
+      },
+      "arcThrower": {
+        "model": "Munitorum Arc Rifle",
+        "cls": "Arc rifle",
+        "cal": "Capacitor cell",
+        "act": "Chain discharge",
+        "kg": 7.6,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A paired conductor assembly releases a discharge that jumps between targets.",
+          "Use on a tight group to stun several attackers at once."
+        ]
+      },
+      "railgun": {
+        "model": "Guard Lascannon",
+        "cls": "Lascannon",
+        "cal": "Heavy power cell",
+        "act": "Charged beam",
+        "kg": 19.4,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A heavy focusing chamber feeds a penetrating anti-armour beam.",
+          "Stop to charge the shot. Check what lies behind the target before firing."
+        ]
+      },
+      "plasmaCaster": {
+        "model": "Plasma Gun",
+        "cls": "Plasma gun",
+        "cal": "Plasma flask",
+        "act": "Magnetic discharge",
+        "kg": 7.9,
+        "maker": "Departmento Munitorum",
+        "side": "squad",
+        "d": [
+          "A ribbed containment coil launches a hot plasma bolt with a small blast.",
+          "Use single shots to limit heat. Repeated bursts force a cooling pause."
+        ]
+      }
+    }
+  }
+]
