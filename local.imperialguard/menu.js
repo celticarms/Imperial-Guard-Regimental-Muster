@@ -196,7 +196,11 @@ export function installPicker(key,choosePortraits,modelFor){
     }
     const crew=menu.matches('.title')&&menu.querySelector('.m-nc .m-crew')
     if(crew){
-      if(entry.nextElementSibling!==crew)crew.before(entry)
+      // Twin Drop keeps its own button next to the crew. Give both observers
+      // a stable order so neither repeatedly relocates the other's control.
+      const chapter=crew.previousElementSibling
+      const anchor=chapter?.id==='ironwake-chapter'?chapter:crew
+      if(entry.nextElementSibling!==anchor)anchor.before(entry)
       previewIssue(crew,modelFor)
     }
     if(!crew && dialog.open)dialog.close()

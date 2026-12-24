@@ -80,11 +80,11 @@ export function renderModel(T,renderer,mesh,view,flying=false){
   return canvas
 }
 
-export function installDeck(api,boot,T){
+export function installDeck(api,boot,T,joint){
   const craft=boot?.$r
   if(!craft?.bindCraft||!boot?.D7||!T)return
   const ns=api.id+':'
-  const ours=kind=>Object.hasOwn(stock,kind)||kind?.startsWith(ns)
+  const ours=kind=>!joint?.active&&Object.hasOwn(stock,kind)||kind?.startsWith(ns)
   const lookup=new Map()
   for(const k of [...Object.keys(wing),...Object.keys(stock)])for(const view of ['plan','iso']){
     const path=boot.hG(k,view)
@@ -172,7 +172,7 @@ export function installDeck(api,boot,T){
     for(let n; n=walker.nextNode();){
       let text=n.data
       if(text.includes(ns))for(const [k,label] of labels)text=text.replaceAll(k,label)
-      text=text.replace(/\b(Kestrel Light|Kestrel|Mule(?: heavy lander)?|Kite|Shrike|Lance|Tiltrotor|Cargo shuttle|K1LL Murda|BGM Opossum)\b(?! Pad)/gi,word=>{
+      if(!joint?.active)text=text.replace(/\b(Kestrel Light|Kestrel|Mule(?: heavy lander)?|Kite|Shrike|Lance|Tiltrotor|Cargo shuttle|K1LL Murda|BGM Opossum)\b(?! Pad)/gi,word=>{
         const match=word.toLowerCase().replace('mule heavy lander','mule')
         return Object.values(wing).find(f=>f[2].toLowerCase()===match)?.[0]||word
       })
@@ -180,7 +180,7 @@ export function installDeck(api,boot,T){
     }
   }
   function update(element,kind,view,game){
-    if(!element||!game?.pr?.renderer||(!ours(kind)&&!wing[kind]))return
+    if(!element||!game?.pr?.renderer||(!ours(kind)&&(joint?.active||!wing[kind])))return
     const key=kind+'/'+view
     if(element.dataset.ig===key&&element.getAttribute('src')?.startsWith('data:'))return
     element.dataset.ig=key

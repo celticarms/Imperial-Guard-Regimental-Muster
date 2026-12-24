@@ -5,26 +5,33 @@ import {registerFleet} from './fleet.js'
 import {installDeck} from './deck.js'
 import {installArmour} from './armour.js'
 import {installCrew} from './crew.js'
+import {installAlliance} from './allies.js'
+import {installJointUI} from './joint-ui.js'
 
 // Bundle exports move between game releases. Keep the integration names
 // stable inside the mod and reject mismatched modules before installing hooks.
 const builds={
+  'boot-CrqmEBoS.js':['_M','r8','a2I','a2F','a2G','a1z','EF','gF','yK','h$','g','fe','eX','o','u','dN'],
   'boot-edMHXMsK.js':['Z9','qJ','a0S','a0P','a0Q','$N','Dn','gt','xy','hM'],
   'boot-Bz8EROwG.js':['Z8','qI','a0R','a0O','a0P','$M','Dm','gs','xx','hJ'],
   'boot-C3iwc6_q.js':['YP','qC','a0w','a0t','a0u','$r','D7','gp','xi','hG']
 }
 export function engineFor(file,b){
   if(!Object.hasOwn(builds,file))return
-  const [YP,qC,a0w,a0t,a0u,$r,D7,gp,xi,hG]=builds[file].map(key=>b[key])
+  const [YP,qC,a0w,a0t,a0u,$r,D7,gp,xi,hG,e=b.e,fa=b.fa,eT=b.eT,k=b.k,o=b.o,dK=b.dK]=builds[file].map(key=>b[key])
   if(!YP||!qC||!xi?.kestrel||!gp?.buggy||a0t?.CRAFT!==xi||a0u?.Vehicle!==D7||
-     ![b.e,a0w?.swapWeapon,a0u?.repaintHull,D7?.prototype?.putProp,D7?.prototype?.buildBody,
-        $r?.bindCraft,$r?.applyKit,$r?.vehKitFields,hG,b.k,b.o,b.dK].every(fn=>typeof fn==='function'))return
-  return {e:b.e,YP,qC,a0w,a0t,a0u,$r,D7,gp,xi,hG,fa:b.fa,eT:b.eT,k:b.k,o:b.o,dK:b.dK}
+     ![e,a0w?.swapWeapon,a0u?.repaintHull,D7?.prototype?.putProp,D7?.prototype?.buildBody,
+        $r?.bindCraft,$r?.applyKit,$r?.vehKitFields,hG,k,o,dK].every(fn=>typeof fn==='function'))return
+  return {e,YP,qC,a0w,a0t,a0u,$r,D7,gp,xi,hG,fa,eT,k,o,dK}
 }
 
 async function findNative(api) {
-  const loaded=new Set([...performance.getEntriesByType('resource').map(r=>r.name),
-    ...[...document.querySelectorAll('link[rel="modulepreload"],script[src]')].map(s=>s.src||s.href)])
+  const loaded=new Set([...document.querySelectorAll('link[rel="modulepreload"],script[src]')].map(s=>s.src||s.href))
+  try{for(const r of performance.getEntriesByType('resource'))loaded.add(r.name)}catch{}
+  // Resource Timing can be unavailable and the initial preload may have
+  // been discarded. Only retry the verified module in this game's own origin.
+  if(![...loaded].some(url=>/\/boot-[\w$-]+\.js/.test(url))&&document.baseURI.startsWith('app://dropnauts/'))
+    loaded.add(new URL('./assets/boot-CrqmEBoS.js',document.baseURI).href)
   for(const file of Object.keys(builds)){
     const url=new URL('./assets/'+file,document.baseURI).href
     if(!loaded.has(url))continue
@@ -46,7 +53,7 @@ export function startingGun(api,role){
   if(api.getTable('WEAPONS')?.[key])return key
 }
 
-export function registerGuard(api,draft,swap){
+export function registerGuard(api,draft,swap,joint){
   const key=api.registerCampaignField('regiment',(_campaign,meta)=>meta?{id:'cadia'}:choiceFor(resolveChoice(draft?.choice)))
   const fallback=api.id+':cadia'
   let dressed=false
@@ -57,18 +64,20 @@ export function registerGuard(api,draft,swap){
       if(!c)return
       const unit=resolveChoice(c[key])
       c[key]=choiceFor(unit)
-      if(draft && String(c.seed)===String(draft.seed))fresh.add(c)
+      if(joint?.active||draft && String(c.seed)===String(draft.seed))fresh.add(c)
       if(dressed || (unit.id==='cadia' && Object.keys(c[key]).length===1))return
       // A different id keeps the restored body cache separate from the default kit.
+      const row=uniform(unit)
+      if(joint?.active)row.squad=['militia']
       api.patchTable({table:'OUTFITS',patch:{[fallback]:{squad:[]}},
-        add:{[api.id+':muster_'+unit.id]:uniform(unit)}})
+        add:{[api.id+':muster_'+unit.id]:row}})
       dressed=true
     },
     campaignLoaded(c){fresh.delete(c)},
     init(game){
       if(!fresh.delete(game.campaign)||!swap)return
       for(const soldier of game.squad||[]){
-        if(soldier.dead||soldier.isVehicle)continue
+        if(soldier.dead||soldier.isVehicle||soldier.civilian||joint?.marine(soldier))continue
         const gun=startingGun(api,soldier.role)
         if(!gun)continue
         swap(soldier,gun)
@@ -87,16 +96,18 @@ export default async function setup(api) {
     if(value)draft=JSON.parse(value)
   } catch {api.warn('Could not read the selected regiment. Using Cadia.')}
   const native=await findNative(api)
-  registerGuard(api,draft,native?.a0w?.swapWeapon)
-  installArmour(api,native)
-  registerFleet(api,draft,native)
+  const joint=installAlliance(api,role=>startingGun(api,role))
+  registerGuard(api,draft,native?.a0w?.swapWeapon,joint)
+  installArmour(api,native,joint)
+  registerFleet(api,draft,native,joint)
   if(native){
     try{
       const three=await import(new URL('./assets/three-DNGhLaq4.js',document.baseURI).href)
-      installDeck(api,native,three)
+      installDeck(api,native,three,joint)
     }catch(err){api.warn('Garage previews unavailable',err.message)}
   }
-  const choosePortraits=installCrew(api)
+  const choosePortraits=installCrew(api,joint)
+  installJointUI(api,joint)
   if(!draft)installPicker(key,choosePortraits,native && (role=>{
     const gun=startingGun(api,role)
     return gun&&api.getTable('WINFO')?.[gun]?.model

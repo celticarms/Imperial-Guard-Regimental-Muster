@@ -66,7 +66,7 @@ function garage(c){
   }
 }
 
-export function registerFleet(api,draft,native){
+export function registerFleet(api,draft,native,joint){
   const ns=api.id,rows=api.getTable('VEHICLES'),craft=api.getTable('CRAFT')
   const owned=new Set()
   const kits=new Map(),patterns=new Map(fleet.map(v=>[kindOf(ns,v),v]))
@@ -87,7 +87,7 @@ export function registerFleet(api,draft,native){
     const id=fitting(pattern,gun)
     return kits.has(id)?spec(ns,kits.get(id),assemblies[id]):null
   }
-  let palette
+  let palette,deferred
   function paint(choice){
     const unit=resolveChoice(choice)
     const key=[unit.plate,unit.cloth,unit.trim,unit.lens].join('/')
@@ -104,15 +104,27 @@ export function registerFleet(api,draft,native){
       const mounts=guns(api.getTable('WEAPONS'))
       const add=Object.fromEntries(Object.entries(mounts).map(([k,v])=>[ns+':mount_'+k,v]))
       api.patchTable({table:'WEAPONS',add})
-      api.patchTable(vehicleRows(ns,rows,shapes))
-      api.patchTable({table:'CRAFT',patch:air.patch})
+      const vehicles=vehicleRows(ns,rows,shapes)
+      if(joint){
+        // Keep every namespaced kind valid before the save decoder runs.
+        // Only the owner of shared slots can patch stock rows and armament.
+        api.patchTable({table:'VEHICLES',add:vehicles.add})
+        deferred=()=>{
+          api.patchTable({table:'VEHICLES',patch:vehicles.patch})
+          api.patchTable({table:'CRAFT',patch:air.patch})
+          installOrdnance(ns,native)
+        }
+      }else{
+        api.patchTable(vehicles)
+        api.patchTable({table:'CRAFT',patch:air.patch})
+      }
     }
     palette=key
   }
   // Register stable ids before the save decoder checks the garage. Redraw
   // from the saved regiment before the first real site or hangar is built.
   paint(draft?.choice)
-  installOrdnance(ns,native)
+  if(!joint)installOrdnance(ns,native)
   const craftSystem=native?.$r,applyKit=craftSystem?.applyKit
   if(typeof applyKit==='function'){
     // Leave purchased paint in the save. A previously fitted tint would
@@ -145,6 +157,7 @@ export function registerFleet(api,draft,native){
     }
   }
   function restore(game){
+    if(joint?.active)return
     garage(game.campaign)
     for(const v of game.vehicles||game.vehicleAll||[]){
       if(v.side!=='friendly'||v.dead||!replacements[v.kind]||v.def?.model||v.def?.arch)continue
@@ -162,10 +175,14 @@ export function registerFleet(api,draft,native){
     }
   }
   api.registerSystem({name:'regimentalFleet',
-    campaignInit(c){paint(c['mod:'+ns+':regiment'])},
-    campaignLoaded:garage,init:restore,siteLoaded:restore,
+    campaignInit(c){
+      if(deferred&&!joint.active)deferred()
+      deferred=null
+      paint(c['mod:'+ns+':regiment'])
+    },
+    campaignLoaded(c){if(!joint?.active)garage(c)},init:restore,siteLoaded:restore,
     shipView(view){
-      if(!native||typeof view.dock?.model!=='function')return
+      if(joint?.active||!native||typeof view.dock?.model!=='function')return
       const prev=view.dock.model
       view.dock.model=function(rec){
         return prev.call(this,rec?.tail&&wing[rec.kind]?{...rec,airframe:rec.kind}:rec)

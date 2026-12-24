@@ -1,4 +1,4 @@
-# Imperial Guard | Regimental Muster 0.6.1
+# Imperial Guard | Regimental Muster 0.7.0
 
 An unofficial standalone Imperial Guard mod for Dropnauts. Your six starting soldiers keep their human health, skills, names and roles. Your Dropnauts, militia, armour and air wing share your regiment's colours.
 
@@ -9,12 +9,22 @@ The artwork uses separate cloth, armour and trim masks for custom colours. Confi
 ## Choose your regiment
 
 1. Extract the archive into **Mods → Open mods folder**. Check for `mods/local.imperialguard/mod.json`. Skip this step if the mod is already listed.
-2. Turn off **Astartes | Twin Drop** for this campaign. Both mods dress the same player squad, so the Guard manifest declares a conflict. Switch back to Twin Drop for existing Marine saves.
+2. For a Guard campaign, leave **Astartes | Twin Drop** off. For a joint campaign, enable Twin Drop 0.25.0 or later with Guard first in the mod list. Allow **Run code** for both.
 3. Enable **Imperial Guard | Regimental Muster**, allow **Run code** for this mod, then choose **Reload mods**.
 4. Open **New Campaign** and click **Cadian Shock Troops** above your crew. Search the list, turn the preview with the arrows, and choose a uniform. Optionally give the regiment a name and change its cloth, armour and trim. **Reset** restores the selected uniform's defaults. **Cancel** discards the open preview.
 5. Choose **Confirm selection** and launch. The campaign saves the regiment. Start a new campaign to play another one.
 
 Without code permission, the data files supply a common Cadian flak uniform, Guard equipment names, all infantry weapon replacements and the three original Guard issue weapons. The portraits, chooser, per-soldier armour, fleet, aircraft and vehicle refits, saved palette and automatic starting issue require code. Dropnauts may ask for permission again after an update.
+
+## Joint campaigns with Twin Drop
+
+Choose both a regiment and a chapter on New Campaign. The six crew members shown are Guardsmen. Four Marines join them at launch. Both forces use the game's normal party selection, teams, movement and loadout controls. Look for **GUARD** and **ASTARTES** beside names on the roster, team list and Loadout screen.
+
+Choose **Guard** or **Astartes** on the hub recruitment screen before hiring. The choice stays in effect for the campaign until changed. Normal supply, civilian and bunk limits apply. The role's standard weapon becomes the faction's issue weapon. Other purchases keep the weapon you selected. Volunteers outside hub recruitment join the Guard. Changing weapons or armour never changes a soldier's faction.
+
+Twin Drop supplies the shared vehicle slots, aircraft and refits. The 148 additional Guard vehicles keep their own IDs and regimental paint. Your Guard-only campaign still has its full vehicle and aircraft conversion.
+
+Back up an existing campaign before enabling both mods. A saved Guard squad stays Guard, and an existing Twin Drop squad stays Astartes. An imported campaign receives no bonus troops. Recruit the other faction at the hub. Keep both mods enabled for a joint save. All co-op players share the hub recruitment choice. Live multiplayer remains unverified.
 
 ## Regimental armour
 

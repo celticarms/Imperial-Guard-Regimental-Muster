@@ -68,7 +68,7 @@ export function dress(boot,unit,ids){
   wearing.set(after,id)
 }
 
-export function installArmour(api,boot){
+export function installArmour(api,boot,joint){
   if(!boot?.qC||!boot.YP||typeof boot.e!=='function'){
     api.warn('Individual armour unavailable on this build. Using the regimental uniform.')
     return
@@ -77,7 +77,7 @@ export function installArmour(api,boot){
   function sync(game){
     if(!ids||unavailable||!game)return
     try{
-      for(const u of game.squad||[])dress(boot,u,ids)
+      for(const u of game.squad||[])if(!joint?.marine(u))dress(boot,u,ids)
       for(const u of game.units||[])if(u.look?.kind==='militia')dress(boot,u,ids)
     }catch(e){
       unavailable=true
@@ -99,7 +99,7 @@ export function installArmour(api,boot){
         api.warn('Individual armour unavailable. '+e.message)
         return
       }
-      if(typeof document!=='undefined')watchLoadout(boot,rows)
+      if(typeof document!=='undefined')watchLoadout(boot,rows,joint)
     }
   })
 }
@@ -114,11 +114,25 @@ export function draftFromKey(key){
     pistol:+pistol,role,name,armour:+a,plateKit:+p}
 }
 
-function watchLoadout(boot,rows){
+function watchLoadout(boot,rows,joint){
   const selector='canvas[data-lo-doll][data-drawn]'
   const seen=new WeakMap()
   function paint(canvas){
     const key=canvas.dataset.loDoll
+    if(joint?.active){
+      const recruit=canvas.closest('.rc-dlg,.rc')
+      const selected=canvas.closest('.lo-dlg')?.querySelector('[data-lo-soldier][aria-pressed=true]')
+      const unit=joint.game?.squad?.find(u=>String(u.id)===selected?.dataset.loSoldier)
+      // Unknown templates and Marine armour stay with the native renderer.
+      if(recruit?joint.selection==='marine':!unit||joint.marine(unit)){
+        if(seen.has(canvas)){
+          seen.delete(canvas)
+          delete canvas.dataset.igArmour
+          canvas.removeAttribute('aria-label')
+        }
+        return
+      }
+    }
     if(seen.get(canvas)===key)return
     const draft=draftFromKey(key)
     if(!draft)return

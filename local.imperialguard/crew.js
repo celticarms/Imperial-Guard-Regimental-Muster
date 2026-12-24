@@ -29,16 +29,18 @@ export function colourize(pixels,mask,unit){
   }
 }
 
-export function roleFor(canvas,people){
+export function roleFor(canvas,people,joint){
   const key=canvas.dataset.portrait||''
   if(key.startsWith('c:')){
+    if(joint?.active&&joint.selection==='marine'&&canvas.closest('.rc-cand,.rc-id'))return
     // The candidate's name may itself include colons.
-    if(!canvas.closest('.m-crew,.rc-cand'))return
+    if(!canvas.closest('.m-crew,.rc-cand,.rc-id'))return
     const role=key.slice(key.lastIndexOf(':')+1)
     if(roles.includes(role))return role
   }
   const id=canvas.dataset.loPt??(key.startsWith('u')?key.slice(1):null)
   const soldier=id==null?null:people.get(id)
+  if(joint?.active&&id!=null&&joint.marine(soldier||{id}))return
   if(soldier){
     if(soldier.civilian||soldier.isVehicle||soldier.side==='hostile'||soldier.side==='neutral')return
     if(roles.includes(soldier.role))return soldier.role
@@ -84,7 +86,7 @@ async function prepare(url,unit,warn){
 
 // Dropnauts exposes no portrait hook. The Windows crew UI draws a canvas,
 // then overlays a separate role image. Keep its injury and KIA decorations.
-export function installCrew(api){
+export function installCrew(api,joint){
   if(typeof document==='undefined')return
   const style=document.createElement('style')
   style.textContent=`
@@ -108,11 +110,11 @@ export function installCrew(api){
       if(u?.look?.kind==='militia'||u?.militia)people.set(String(u.id),u)
     }
     for(const cv of nodes){
-      const role=roleFor(cv,people)
+      const role=roleFor(cv,people,joint)
       if(!role){
         if(cv.dataset.igFace){
           delete cv.dataset.igFace
-          cv.removeAttribute('aria-label')
+          if(!cv.dataset.iwHead)cv.removeAttribute('aria-label')
           painted.delete(cv)
         }
         continue
