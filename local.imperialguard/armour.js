@@ -21,7 +21,7 @@ export function wardrobe(regiment){
   })
 }
 
-// Windows 20261219 and 20261220. The public outfit API has no per-soldier selector.
+// Keep automatic plate changes separate from the saved Personnel File uniform.
 // Only the synchronous body builder needs the temporary lookup. The real
 // look stays untouched, including its original seed, role and faction.
 export function buildBody(boot,unit,id){

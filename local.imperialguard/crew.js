@@ -47,9 +47,9 @@ export function roleFor(canvas,people,joint){
     if(soldier.look?.kind==='militia'||soldier.militia)return 'rifleman'
   }
   // Candidate cards, personnel archives and the fallen may have no live unit.
-  // Only accept the six native player-role files. Never infer from display text.
+  // Accept the native role images and their numbered variants only.
   const src=canvas.closest('.dz-art')?.querySelector('img.dz-art__i')?.getAttribute('src')||''
-  const role=/(?:^|\/)assets\/ui\/crew\/([a-z]+)\.png$/.exec(src)?.[1]
+  const role=/(?:^|\/)assets\/ui\/crew\/([a-z]+)(?:\.png|-\d{3}\.webp)$/.exec(src)?.[1]
   if(roles.includes(role))return role
 }
 

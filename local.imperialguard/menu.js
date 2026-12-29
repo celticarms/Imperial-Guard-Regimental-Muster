@@ -12,10 +12,13 @@ export function previewIssue(crew,modelFor){
     const label=row.querySelector('.dz-nm small')
     const line=label?.textContent
     if(!line||label.childElementCount)continue
-    const separator=line.lastIndexOf(' · ')
-    if(separator<0)continue
+    // Current dossier rows are comma-separated. Older rows used middle
+    // dots. Keep the game's text (including optional traits) verbatim.
+    const comma=line.lastIndexOf(', '),dot=line.lastIndexOf(' · ')
+    if(comma<0&&dot<0)continue
+    const start=comma>dot?comma+2:dot+3
     const model=modelFor(key.slice(key.lastIndexOf(':')+1))
-    if(model&&line.slice(separator+3)!==model)label.textContent=line.slice(0,separator+3)+model
+    if(model&&line.slice(start)!==model)label.textContent=line.slice(0,start)+model
   }
 }
 

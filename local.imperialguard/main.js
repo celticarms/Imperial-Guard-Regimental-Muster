@@ -10,7 +10,9 @@ import {installJointUI} from './joint-ui.js'
 
 // Bundle exports move between game releases. Keep the integration names
 // stable inside the mod and reject mismatched modules before installing hooks.
+const current='boot-CV1g4MUk.js'
 const builds={
+  [current]:['a3m','sI','ab4','ab1','ab2','a9X','HW','hf','Bo','j5','g','fJ','fo','o','u','ek'],
   'boot-CrqmEBoS.js':['_M','r8','a2I','a2F','a2G','a1z','EF','gF','yK','h$','g','fe','eX','o','u','dN'],
   'boot-edMHXMsK.js':['Z9','qJ','a0S','a0P','a0Q','$N','Dn','gt','xy','hM'],
   'boot-Bz8EROwG.js':['Z8','qI','a0R','a0O','a0P','$M','Dm','gs','xx','hJ'],
@@ -22,7 +24,18 @@ export function engineFor(file,b){
   if(!YP||!qC||!xi?.kestrel||!gp?.buggy||a0t?.CRAFT!==xi||a0u?.Vehicle!==D7||
      ![e,a0w?.swapWeapon,a0u?.repaintHull,D7?.prototype?.putProp,D7?.prototype?.buildBody,
         $r?.bindCraft,$r?.applyKit,$r?.vehKitFields,hG,k,o,dK].every(fn=>typeof fn==='function'))return
-  return {e,YP,qC,a0w,a0t,a0u,$r,D7,gp,xi,hG,fa,eT,k,o,dK}
+  return {file,e,YP,qC,a0w,a0t,a0u,$r,D7,gp,xi,hG,fa,eT,k,o,dK}
+}
+
+// Use the same Three instance as the game. The new bundle moved Group
+// and Box3, while the camera, light and render target exports stayed put.
+export async function deckEngine(file){
+  const latest=file===current
+  const chunk=latest?'three-BqrrMk75.js':'three-DNGhLaq4.js'
+  const t=await import(new URL('./assets/'+chunk,document.baseURI).href)
+  const J=latest?t.K:t.J,r=latest?t.t:t.r
+  if(!new J().isGroup||!new r().isBox3)throw Error('Unknown Three layout')
+  return {J,r,aA:t.aA,aB:t.aB,aC:t.aC,aH:t.aH,aI:t.aI}
 }
 
 async function findNative(api) {
@@ -31,7 +44,7 @@ async function findNative(api) {
   // Resource Timing can be unavailable and the initial preload may have
   // been discarded. Only retry the verified module in this game's own origin.
   if(![...loaded].some(url=>/\/boot-[\w$-]+\.js/.test(url))&&document.baseURI.startsWith('app://dropnauts/'))
-    loaded.add(new URL('./assets/boot-CrqmEBoS.js',document.baseURI).href)
+    loaded.add(new URL('./assets/'+current,document.baseURI).href)
   for(const file of Object.keys(builds)){
     const url=new URL('./assets/'+file,document.baseURI).href
     if(!loaded.has(url))continue
@@ -102,7 +115,7 @@ export default async function setup(api) {
   registerFleet(api,draft,native,joint)
   if(native){
     try{
-      const three=await import(new URL('./assets/three-DNGhLaq4.js',document.baseURI).href)
+      const three=await deckEngine(native.file)
       installDeck(api,native,three,joint)
     }catch(err){api.warn('Garage previews unavailable',err.message)}
   }
