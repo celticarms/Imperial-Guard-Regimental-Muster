@@ -1,4 +1,4 @@
-# Imperial Guard | Regimental Muster 0.7.1
+# Imperial Guard | Regimental Muster 0.7.2
 
 An unofficial standalone Imperial Guard mod for Dropnauts. Your six starting soldiers keep their human health, skills, names and roles. Your Dropnauts, militia, armour and air wing share your regiment's colours.
 
@@ -9,7 +9,7 @@ The artwork uses separate cloth, armour and trim masks for custom colours. Confi
 ## Choose your regiment
 
 1. Extract the archive into **Mods → Open mods folder**. Check for `mods/local.imperialguard/mod.json`. Skip this step if the mod is already listed.
-2. For a Guard campaign, leave **Astartes | Twin Drop** off. For a joint campaign, enable Twin Drop 0.26.2 on Steam build 27744807 with Guard first in the mod list. Allow **Run code** for both.
+2. For a Guard campaign, leave **Astartes | Twin Drop** off. For a joint campaign, enable a compatible version of Twin Drop (0.26.2 or later) with Guard first in the mod list. Allow **Run code** for both.
 3. Enable **Imperial Guard | Regimental Muster**, allow **Run code** for this mod, then choose **Reload mods**.
 4. Open **New Campaign** and click **Cadian Shock Troops** above your crew. Search the list, turn the preview with the arrows, and choose a uniform. Optionally give the regiment a name and change its cloth, armour and trim. **Reset** restores the selected uniform's defaults. **Cancel** discards the open preview.
 5. Choose **Confirm selection** and launch. The campaign saves the regiment. Start a new campaign to play another one.
@@ -17,6 +17,8 @@ The artwork uses separate cloth, armour and trim masks for custom colours. Confi
 Without code permission, the data files supply a common Cadian flak uniform, Guard equipment names, all infantry weapon replacements and the three original Guard issue weapons. The portraits, chooser, per-soldier armour, fleet, aircraft and vehicle refits, saved palette and automatic starting issue require code. Dropnauts may ask for permission again after an update.
 
 ## Joint campaigns with Twin Drop
+
+In a mixed campaign each Guardsman now gets the regiment’s base uniform through the game’s crew system. This also applies when you load a previous campaign. If a game update disables the detailed armour renderer, the base uniform still distinguishes your Guardsmen from Marines on builds with the crew API. Existing weapons, armour tiers and faction assignments stay intact. If the game prompts you after updating, allow **Run code** for both trusted mods and choose **Reload mods**.
 
 Choose both a regiment and a chapter on New Campaign. The six crew members shown are Guardsmen. Four Marines join them at launch. Both forces use the game's normal party selection, teams, movement and loadout controls. Look for **GUARD** and **ASTARTES** beside names on the roster, team list and Loadout screen.
 
@@ -81,5 +83,5 @@ The starting issue happens once when you launch from the picker. A campaign that
 - All selections use the same combat rules. The helmets, masks, packs and coats are visual. Rough Riders fight on foot. The rotating preview shows the mod parts on a simplified mannequin. Actual faces, poses and proportions come from Dropnauts.
 - Your 0.1.0 regiment carries over through its existing campaign field. Old stock garage IDs resolve to the new patterns. User names, health and fuel are retained where the game permits. Keep a separate save before updating. Keep the mod and its code active for these saves, as removing it can invalidate new vehicle IDs and equipment. The mod does not alter map generation or consume campaign randomness to choose colours.
 - For co-op, match the mod files, versions, order and code permission on every machine. The host chooses the regiment at campaign creation. Live multiplayer has not been verified.
-- Version 0.7.1 targets Steam build 27744807 on Windows. It updates the vehicle and armour renderer, the crew weapon preview and archived portraits. It keeps the previous campaign fields, equipment IDs and adapters for older builds. The New Campaign menu, per-soldier armour renderer, Loadout and recruitment previews, automatic weapon issue, animated legs, artillery joints, aircraft labels, vehicle previews and paint overrides depend on build-specific interfaces or extra table fields. Updates may change those features. If individual armour rendering is unavailable, the regimental uniform remains. If starting issue is unavailable, use the armoury. Vehicle prices and combat balance are provisional.
+- Version 0.7.2 targets Steam build 27749666 on Windows. It restores Guard armour, vehicle rendering and starting weapons after the patch. It keeps the previous campaign fields, equipment IDs and adapters for older builds. The New Campaign menu, per-soldier armour renderer, Loadout and recruitment previews, automatic weapon issue, animated legs, artillery joints, aircraft labels, vehicle previews and paint overrides depend on build-specific interfaces or extra table fields. Updates may change those features. If individual armour rendering is unavailable, the regimental uniform remains. If starting issue is unavailable, use the armoury. Vehicle prices and combat balance are provisional.
 - The roster draws on [the three featured Guard regiments](https://www.warhammer-community.com/en-gb/articles/e3vcso57/field-dedicated-command-infantry-and-heavy-weapons-squads-for-the-three-biggest-astra-militarum-regiments/) and [Lexicanum's notable regiments](https://wh40k.lexicanum.com/wiki/Imperial_Guard_Regiments#Notable_Militarum_Regimentos), plus Tempestus Scions, Ventrillian Nobles and Necromundan Spiders. The uniforms, palettes, weapon models, las sounds and balance are original interpretations for this mod.

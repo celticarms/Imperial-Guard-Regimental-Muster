@@ -10,9 +10,11 @@ import {installJointUI} from './joint-ui.js'
 
 // Bundle exports move between game releases. Keep the integration names
 // stable inside the mod and reject mismatched modules before installing hooks.
-const current='boot-CV1g4MUk.js'
+const current='boot-BXxf1g9f.js'
+const previous='boot-CV1g4MUk.js'
 const builds={
-  [current]:['a3m','sI','ab4','ab1','ab2','a9X','HW','hf','Bo','j5','g','fJ','fo','o','u','ek'],
+  [current]:['a3q','sI','ab8','ab5','ab6','a9$','H_','hf','Bo','j5','g','fJ','fo','o','u','ek'],
+  [previous]:['a3m','sI','ab4','ab1','ab2','a9X','HW','hf','Bo','j5','g','fJ','fo','o','u','ek'],
   'boot-CrqmEBoS.js':['_M','r8','a2I','a2F','a2G','a1z','EF','gF','yK','h$','g','fe','eX','o','u','dN'],
   'boot-edMHXMsK.js':['Z9','qJ','a0S','a0P','a0Q','$N','Dn','gt','xy','hM'],
   'boot-Bz8EROwG.js':['Z8','qI','a0R','a0O','a0P','$M','Dm','gs','xx','hJ'],
@@ -24,13 +26,14 @@ export function engineFor(file,b){
   if(!YP||!qC||!xi?.kestrel||!gp?.buggy||a0t?.CRAFT!==xi||a0u?.Vehicle!==D7||
      ![e,a0w?.swapWeapon,a0u?.repaintHull,D7?.prototype?.putProp,D7?.prototype?.buildBody,
         $r?.bindCraft,$r?.applyKit,$r?.vehKitFields,hG,k,o,dK].every(fn=>typeof fn==='function'))return
+  if((file===current||file===previous)&&(a0u.VEHICLES!==gp||!eT?.unarmed||!YP.vanguard||typeof fa!=='function'))return
   return {file,e,YP,qC,a0w,a0t,a0u,$r,D7,gp,xi,hG,fa,eT,k,o,dK}
 }
 
 // Use the same Three instance as the game. The new bundle moved Group
 // and Box3, while the camera, light and render target exports stayed put.
 export async function deckEngine(file){
-  const latest=file===current
+  const latest=file===current||file===previous
   const chunk=latest?'three-BqrrMk75.js':'three-DNGhLaq4.js'
   const t=await import(new URL('./assets/'+chunk,document.baseURI).href)
   const J=latest?t.K:t.J,r=latest?t.t:t.r
@@ -54,7 +57,7 @@ async function findNative(api) {
       api.warn('Unexpected game module layout for '+file)
     } catch(err){api.warn('Native vehicle integrations unavailable',err.message)}
   }
-  api.warn('Unsupported game build. Deck pictures may show stock models. Use the armoury to issue Guard weapons.')
+  api.warn('Unrecognised game build. Using standard regimental uniforms. Deck pictures may show stock models.')
 }
 
 // The title builds its crew from vanilla class defaults. Use the same
@@ -71,6 +74,19 @@ export function registerGuard(api,draft,swap,joint){
   const fallback=api.id+':cadia'
   let dressed=false
   const fresh=new WeakSet()
+  // On a new build the documented crew API can become ready after init.
+  // Remember only the original starters and never issue again on a load.
+  const pending=new Map()
+  function issuePending(game){
+    if(!pending.size||!game)return
+    const ready=api.crew.list()
+    if(!ready.length)return
+    for(const [soldier,gun] of pending){
+      pending.delete(soldier)
+      if(ready.includes(soldier)&&!joint?.marine(soldier))api.crew.equip(soldier,{weapon:gun})
+    }
+    game.ui?.refreshRoster?.()
+  }
   api.registerSystem({
     name:'muster',
     campaignInit(c){
@@ -78,24 +94,39 @@ export function registerGuard(api,draft,swap,joint){
       const unit=resolveChoice(c[key])
       c[key]=choiceFor(unit)
       if(joint?.active||draft && String(c.seed)===String(draft.seed))fresh.add(c)
-      if(dressed || (unit.id==='cadia' && Object.keys(c[key]).length===1))return
-      // A different id keeps the restored body cache separate from the default kit.
-      const row=uniform(unit)
-      if(joint?.active)row.squad=['militia']
-      api.patchTable({table:'OUTFITS',patch:{[fallback]:{squad:[]}},
-        add:{[api.id+':muster_'+unit.id]:row}})
+      if(dressed)return
+      const standard=unit.id==='cadia' && Object.keys(c[key]).length===1
+      const id=standard?fallback:api.id+':muster_'+unit.id
+      // In a mixed squad the random Dropnaut outfit pool belongs to Twin
+      // Drop. Keep the regiment available for explicit per-person issue.
+      const personal=joint?.active&&typeof api.crew?.dress==='function'
+      if(standard){
+        if(personal)api.patchTable({table:'OUTFITS',patch:{[id]:{uniform:true}}})
+      }else{
+        // A different id keeps the restored body cache separate from the default kit.
+        const row=uniform(unit)
+        if(joint?.active)row.squad=['militia']
+        if(personal)row.uniform=true
+        api.patchTable({table:'OUTFITS',patch:{[fallback]:{squad:[]}},add:{[id]:row}})
+      }
+      if(personal)joint.guardUniform=id
       dressed=true
     },
-    campaignLoaded(c){fresh.delete(c)},
+    campaignLoaded(c){fresh.delete(c);pending.clear()},
+    campaignUpdate(c,dt,game){issuePending(game)},
+    siteLoaded:issuePending,
+    update:issuePending,
     init(game){
-      if(!fresh.delete(game.campaign)||!swap)return
+      if(!fresh.delete(game.campaign)||(!swap&&!api.crew?.equip))return
       for(const soldier of game.squad||[]){
         if(soldier.dead||soldier.isVehicle||soldier.civilian||joint?.marine(soldier))continue
         const gun=startingGun(api,soldier.role)
         if(!gun)continue
-        swap(soldier,gun)
+        if(swap)swap(soldier,gun)
+        else pending.set(soldier,gun)
       }
-      game.ui?.refreshRoster?.()
+      if(swap)game.ui?.refreshRoster?.()
+      else issuePending(game)
     }
   })
 }
@@ -121,7 +152,7 @@ export default async function setup(api) {
   }
   const choosePortraits=installCrew(api,joint)
   installJointUI(api,joint)
-  if(!draft)installPicker(key,choosePortraits,native && (role=>{
+  if(!draft)installPicker(key,choosePortraits,(native||api.crew?.equip) && (role=>{
     const gun=startingGun(api,role)
     return gun&&api.getTable('WINFO')?.[gun]?.model
   }))

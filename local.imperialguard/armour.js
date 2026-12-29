@@ -69,13 +69,32 @@ export function dress(boot,unit,ids){
 }
 
 export function installArmour(api,boot,joint){
-  if(!boot?.qC||!boot.YP||typeof boot.e!=='function'){
-    api.warn('Individual armour unavailable on this build. Using the regimental uniform.')
-    return
+  let ids,unavailable=!boot?.qC||!boot.YP||typeof boot.e!=='function'
+  // The engine can build a fresh body on a landing, refit or reload.
+  // Give Guard their own base uniform through the crew API so a rebuild
+  // never rolls Marine plate, even when the private renderer is absent.
+  const issued=new WeakSet()
+  let warned=false
+  function issueUniform(game){
+    if(!joint?.active||!joint.guardUniform)return
+    let ready
+    for(const u of game.squad||[]){
+      if(!u||u.dead||u.civilian||u.isVehicle||u.militia||u.side!=='friendly'||
+          u.look?.kind!=='dropnaut'||joint.marine(u)||issued.has(u))continue
+      if(u.outfit&&u.outfit!==joint.guardUniform)continue
+      if(u.outfit===joint.guardUniform){issued.add(u);continue}
+      ready??=api.crew.list()
+      if(!ready.includes(u))continue
+      if(api.crew.dress(u,joint.guardUniform))issued.add(u)
+    }
   }
-  let ids,unavailable=false
   function sync(game){
-    if(!ids||unavailable||!game)return
+    if(!game)return
+    try{issueUniform(game)}catch(e){
+      if(!warned)api.warn('Regimental issue unavailable. '+e.message)
+      warned=true
+    }
+    if(!ids||unavailable)return
     try{
       for(const u of game.squad||[])if(!joint?.marine(u))dress(boot,u,ids)
       for(const u of game.units||[])if(u.look?.kind==='militia')dress(boot,u,ids)
@@ -86,6 +105,7 @@ export function installArmour(api,boot,joint){
   }
   api.registerSystem({
     name:'armour',every:.2,init:sync,siteLoaded:sync,update:sync,
+    campaignUpdate(c,dt,game){if(joint?.active&&game?.campaign===c)sync(game)},
     campaignInit(c){
       if(ids||!c||unavailable)return
       const r=resolveChoice(c['mod:'+api.id+':regiment'])

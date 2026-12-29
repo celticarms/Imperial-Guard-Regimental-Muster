@@ -1,8 +1,8 @@
 {
   "id": "local.imperialguard",
   "name": "Imperial Guard | Regimental Muster",
-  "version": "0.7.1",
-  "description": "Choose one of 30 regiments with 180 Blender crew portraits, Guard infantry equipment and vehicles. Play standalone or muster alongside Astartes | Twin Drop 0.26.2 on Steam build 27744807. Allow Run code on both mods for mixed squads and recruitment.",
+  "version": "0.7.2",
+  "description": "Choose one of 30 regiments with 180 Blender crew portraits, Guard infantry equipment and vehicles. Play standalone or muster alongside Astartes | Twin Drop 0.26.2 or newer. Allow Run code on both mods for mixed squads and recruitment.",
   "script": "main.js",
   "requires": { "caps": ["table:OUTFITS", "table:WDEF", "table:GUNS", "table:WINFO", "table:VEHICLES", "table:WEAPONS", "table:CRAFT", "api:registerRecipe", "api:registerCampaignField", "api:registerOrder"] }
 }

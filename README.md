@@ -2,12 +2,12 @@
 
 An unofficial Imperial Guard fan mod for **Dropnauts**. Choose one of 30 regiments when you start a campaign. Play alone or alongside Astartes in the same campaign.
 
-**[Download 0.7.1](https://github.com/celticarms/Imperial-Guard-Regimental-Muster/releases/download/v0.7.1/Imperial-Guard-Regimental-Muster-0.7.1.zip)** · [Release notes](https://github.com/celticarms/Imperial-Guard-Regimental-Muster/releases/tag/v0.7.1) · [Installation and compatibility](local.imperialguard/README.md)
+**[Download 0.7.2](https://github.com/celticarms/Imperial-Guard-Regimental-Muster/releases/download/v0.7.2/Imperial-Guard-Regimental-Muster-0.7.2.zip)** · [Release notes](https://github.com/celticarms/Imperial-Guard-Regimental-Muster/releases/tag/v0.7.2) · [Installation and compatibility](local.imperialguard/README.md)
 
 ## Getting started
 
 1. Open **Mods → Open mods folder** in Dropnauts and extract the ZIP there. Check that the manifest is at `local.imperialguard/mod.json`.
-2. For mixed squads, enable **Astartes | Twin Drop 0.26.2** after Guard and allow code for both. For Guard alone, leave Twin Drop off. Enable **Imperial Guard | Regimental Muster**, allow **Run code** if you trust the mod, then select **Reload mods**.
+2. For mixed squads, enable **Astartes | Twin Drop 0.26.3** after Guard and allow code for both. For Guard alone, leave Twin Drop off. Enable **Imperial Guard | Regimental Muster**, allow **Run code** if you trust the mod, then select **Reload mods**.
 3. In **New Campaign**, select the regiment above your crew and confirm your colours. The campaign saves the choice. Keep a separate save before changing mods.
 
 ## What's included
@@ -18,12 +18,12 @@ An unofficial Imperial Guard fan mod for **Dropnauts**. Choose one of 30 regimen
 
 ## Joint campaigns
 
-Choose a Guard regiment and an Astartes chapter in the same campaign. Enable Imperial Guard first and Twin Drop 0.26.2 second, allow Run code for both and reload mods. Guard still works on its own.
+Choose a Guard regiment and an Astartes chapter in the same campaign. Enable Imperial Guard first and Twin Drop 0.26.3 second, allow Run code for both and reload mods. Guard still works on its own.
 
 - Joint campaigns start with six Guardsmen and four Marines. The hub lets you choose which faction to hire. A Barracks costs 40 supply and increases the eight starting bunks to sixteen.
 - Portraits, uniforms and faction identity follow each soldier through equipment changes and save reloads. Existing campaigns keep their rosters.
 - Twin Drop supplies the shared vehicle slots and aircraft in joint campaigns. The 148 additional Guard vehicles stay available.
-- Updated for Steam build 27744807. This release restores regimental armour and vehicle previews and fixes crew weapon labels and archived portraits. Live co-op remains unverified.
+- Updated for Steam build 27749666. This release restores Guard armour and vehicle previews. Each Guardsman keeps a regimental uniform when fighting alongside Astartes. Live co-op remains unverified.
 
 Back up your saves before updating. For a manual installation, extract the ZIP into the Dropnauts mods folder and check for `local.imperialguard/mod.json`.
 
